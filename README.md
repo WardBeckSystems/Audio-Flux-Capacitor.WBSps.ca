@@ -1,4 +1,4 @@
-# FluxCapacitor.WBSps.ca
+# Audio-Flux-Capacitor.WBSps.ca
 
 **Audio FLUX CAPACITORS** for the Ward-Beck XTM (user, 2026-12-19: "they are Audio FLUX CAPACITORS"; they were the
 audio eyes): the sound of a flow drawn on a circle, one turn in 15 seconds, the hand at the top at the top of every
@@ -11,7 +11,7 @@ PL800 eight lanes) and on the MXL face.
 | `web/quad-flux.ts` | `drawQuadFlux`: the swim-lane capacitor, a hand for each stereo pair (the S482, the PL800) |
 | `web/flux-history.ts` | the 15 s kept of each flow and the clock every capacitor turns by (`fluxTrack`, `fluxAngle`, `fluxLanes`); no DOM |
 
-Mounted in [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca) at `FluxCapacitor.WBSps.ca/`. Its test is
+Mounted in [XTM.WBSps.ca](https://github.com/WardBeckSystems/XTM.WBSps.ca) at `Audio-Flux-Capacitor.WBSps.ca/`. Its test is
 the XTM's `npm run test:flux` (tools/check-flux.mjs). The colours come from each theme's `--eye-*` tokens.
 
 Fan art by Tony Kuzub. Apache License 2.0 (LICENSE, NOTICE).
