@@ -20,7 +20,7 @@
  *
  * Why a separate file: the other eyes draw all channels at one hand (flux-capacitor.ts). Both use flux-history.ts.
  */
-import { FluxTrack, fluxTrack, fluxAngle, fluxLanes, fadeTicks, fitText, QUAD_TURN_S, type FluxFlow } from './flux-history';
+import { FluxTrack, fluxTrack, fluxAngle, fluxLanes, fadeTicks, fitText, QUAD_TURN_SECONDS, type FluxFlow } from './flux-history';
 
 /** The part of the way to the next hand after which a trail is gone, and the number of its fade steps. */
 const TRAIL = 0.8, FADE_STEPS = 12;
@@ -51,17 +51,17 @@ export function drawQuadFlux(canvas: HTMLCanvasElement, flow: FluxFlow | null, n
   for (let hand = 0; hand < turns; hand++) { const angle = (hand * FULL_TURN) / turns; context.beginPath(); context.moveTo(...at(angle, inner)); context.lineTo(...at(angle, outer)); context.stroke(); }
   if (!flow) return;
   const track = fluxTrack(flow, now);
-  const trail = (TRAIL * QUAD_TURN_S) / turns;
+  const trail = (TRAIL * QUAD_TURN_SECONDS) / turns;
   for (let channel = 0; channel < track.channels; channel++) {
     const base = inner + lane * ((channel % per) + 0.5), reach = lane * 0.5;
-    const group = FluxTrack.group(base, QUAD_TURN_S, 1.5);
+    const group = FluxTrack.group(base, QUAD_TURN_SECONDS, 1.5);
     context.strokeStyle = channel % 2 ? right : hands[Math.floor(channel / per) % hands.length];
     context.lineWidth = 2;
     const quarter = -(Math.floor(channel / per) * FULL_TURN) / turns;
     fadeTicks(context, FADE_STEPS, (path) => track.each(channel, now, trail, group, (time, low, high) => {
       const stroke = path((now - time) / trail);
       if (!stroke) return;
-      const angle = fluxAngle(time, QUAD_TURN_S) + quarter;
+      const angle = fluxAngle(time, QUAD_TURN_SECONDS) + quarter;
       stroke.moveTo(...at(angle, base + low * reach));
       stroke.lineTo(...at(angle, base + Math.max(high * reach, low * reach + 0.8)));
     }));
@@ -71,7 +71,7 @@ export function drawQuadFlux(canvas: HTMLCanvasElement, flow: FluxFlow | null, n
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   for (let hand = 0; hand < many.used; hand++) {
-    const angle = fluxAngle(now, QUAD_TURN_S) - (hand * FULL_TURN) / turns;
+    const angle = fluxAngle(now, QUAD_TURN_SECONDS) - (hand * FULL_TURN) / turns;
     context.strokeStyle = context.fillStyle = hands[hand % hands.length];
     context.lineWidth = 3 * scale;
     context.beginPath(); context.moveTo(...at(angle, inner)); context.lineTo(...at(angle, outer)); context.stroke();

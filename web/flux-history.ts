@@ -16,9 +16,9 @@
  */
 
 /** One turn of an audio flux capacitor, in seconds. */
-export const FLUX_TURN_S = 15;
+export const FLUX_TURN_SECONDS = 15;
 /** One turn of a swim-lane eye, in seconds: shared by its hands (15 seconds each for four pairs, 20 seconds for three). */
-export const QUAD_TURN_S = 60;
+export const QUAD_TURN_SECONDS = 60;
 /**
  * Gives the swim lanes of an eye for `channels` channels: the hands (each a lane of the clock with its share of the turn)
  * and the channels of each hand.
@@ -37,7 +37,7 @@ export function fluxLanes(channels: number): { hands: number; used: number; per:
 
 /** The length of one kept step, in seconds, and how many are kept (15 seconds). */
 const STEP_SECONDS = 0.025;
-const STEPS = Math.ceil(FLUX_TURN_S / STEP_SECONDS);
+const STEPS = Math.ceil(FLUX_TURN_SECONDS / STEP_SECONDS);
 const FULL_TURN = Math.PI * 2;
 
 /** Gives the angle of the time `time` (unix seconds) on an eye with a turn of `turn` seconds: 0 of each turn at the top, clockwise. */

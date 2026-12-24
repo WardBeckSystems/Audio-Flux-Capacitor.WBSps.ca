@@ -9,11 +9,11 @@
  * data-stream-view.ts uses it for the big eye, the eye of the MXL face and the input rings.
  */
 
-import { FluxTrack, fluxTrack, fluxAngle, fluxLanes, fadeTicks, fitText, FLUX_TURN_S } from './flux-history';
+import { FluxTrack, fluxTrack, fluxAngle, fluxLanes, fadeTicks, fitText, FLUX_TURN_SECONDS } from './flux-history';
 import { drawQuadFlux } from './quad-flux';
 
 /** The age in seconds after which the audio is gone: 75 percent of the turn. The audio fades out with age after the hand passes. */
-const FADE_SECONDS = 0.75 * FLUX_TURN_S;
+const FADE_SECONDS = 0.75 * FLUX_TURN_SECONDS;
 /** The number of fade steps between new audio and gone. */
 const FADE_STEPS = 16;
 
@@ -98,8 +98,8 @@ export class FluxCapacitor {
       context.arc(centreHorizontal, centreVertical, innerRadius + band * bandHeight, 0, Math.PI * 2);
       context.stroke();
     }
-    for (let second = 0; second < FLUX_TURN_S; second++) {
-      const angle = fluxAngle(second, FLUX_TURN_S);
+    for (let second = 0; second < FLUX_TURN_SECONDS; second++) {
+      const angle = fluxAngle(second, FLUX_TURN_SECONDS);
       context.beginPath();
       context.moveTo(centreHorizontal + Math.cos(angle) * (innerRadius - 4 * scale), centreVertical + Math.sin(angle) * (innerRadius - 4 * scale));
       context.lineTo(centreHorizontal + Math.cos(angle) * (outerRadius + 6 * scale), centreVertical + Math.sin(angle) * (outerRadius + 6 * scale));
@@ -143,14 +143,14 @@ export class FluxCapacitor {
       context.strokeStyle = channelColours[channel % channelColours.length];
       // Solid (user, 2026-12-13: "the eye should be solid"): each tick is as wide as its share of the circle,
       // so the ticks touch and the band reads as one filled envelope, not a ring of dots.
-      const group = FluxTrack.group(base, FLUX_TURN_S, 1.3);
+      const group = FluxTrack.group(base, FLUX_TURN_SECONDS, 1.3);
       context.lineCap = 'butt';
-      context.lineWidth = Math.max(1.3, ((Math.PI * 2 * base * 0.025 * group) / FLUX_TURN_S) * 1.15);
+      context.lineWidth = Math.max(1.3, ((Math.PI * 2 * base * 0.025 * group) / FLUX_TURN_SECONDS) * 1.15);
       // The audio fades with age behind the hand and is gone before the hand comes back around.
       fadeTicks(context, FADE_STEPS, (path) => track.each(channel, now, FADE_SECONDS, group, (time, low, high) => {
         const stroke = path((now - time) / FADE_SECONDS);
         if (!stroke) return;
-        const angle = fluxAngle(time, FLUX_TURN_S);
+        const angle = fluxAngle(time, FLUX_TURN_SECONDS);
         const innerEnd = base + low * reach, outerEnd = base + Math.max(high * reach, low * reach + 0.6);
         stroke.moveTo(centreHorizontal + Math.cos(angle) * innerEnd, centreVertical + Math.sin(angle) * innerEnd);
         stroke.lineTo(centreHorizontal + Math.cos(angle) * outerEnd, centreVertical + Math.sin(angle) * outerEnd);
@@ -159,8 +159,8 @@ export class FluxCapacitor {
     context.restore();
 
     // The write hand is the clock. The meter hand is behind it by what the meters lag.
-    const writeAngle = fluxAngle(now, FLUX_TURN_S);
-    const meterAngle = fluxAngle(now - ((((flow.write_head - flow.meter_head) % bufferLength) + bufferLength) % bufferLength) / sampleRate, FLUX_TURN_S);
+    const writeAngle = fluxAngle(now, FLUX_TURN_SECONDS);
+    const meterAngle = fluxAngle(now - ((((flow.write_head - flow.meter_head) % bufferLength) + bufferLength) % bufferLength) / sampleRate, FLUX_TURN_SECONDS);
 
     // 3. The meter read head: an arm across the bands and a pointer at the centre.
     context.save();
