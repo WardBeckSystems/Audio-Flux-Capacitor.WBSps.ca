@@ -1,0 +1,37 @@
+{
+ "format": 1,
+ "units": {
+  "tests": {
+   "format": 1,
+   "unit": "tests",
+   "status": "skipped",
+   "why": "no test/module-test.json: this module is not tested",
+   "date": "2026-12-26T13:37:13Z",
+   "fingerprint": "c16336dee3d3f1761d2f1554560572a18a8592d8bc09ecc3a7809de2a918bec6",
+   "shellCommit": "ec40e7198b19f5bf802d6b33c4d6a165d9fa4ced",
+   "moduleCommit": "ba5cd40dcc0e0f286adcbf83843be669b7702459",
+   "tools": {
+    "node": "24.11",
+    "chrome": "159",
+    "vite": "8.3.8"
+   },
+   "dependencies": "be4871259b3e"
+  }
+ },
+ "sets": {
+  "be4871259b3e": [
+   "Audio-Flux-Capacitor.WBSps.ca/LICENSE",
+   "Audio-Flux-Capacitor.WBSps.ca/NOTICE",
+   "Audio-Flux-Capacitor.WBSps.ca/README.md",
+   "Audio-Flux-Capacitor.WBSps.ca/TEST.md",
+   "Audio-Flux-Capacitor.WBSps.ca/midi/README.md",
+   "Audio-Flux-Capacitor.WBSps.ca/midi/profile.json",
+   "Audio-Flux-Capacitor.WBSps.ca/module-interface.json",
+   "Audio-Flux-Capacitor.WBSps.ca/module.json",
+   "Audio-Flux-Capacitor.WBSps.ca/test/run.mjs",
+   "Audio-Flux-Capacitor.WBSps.ca/web/flux-capacitor.ts",
+   "Audio-Flux-Capacitor.WBSps.ca/web/flux-history.ts",
+   "Audio-Flux-Capacitor.WBSps.ca/web/quad-flux.ts"
+  ]
+ }
+}
