@@ -94,14 +94,21 @@ export class FluxTrack {
     this.lastAt = now;
     const end = Math.floor(this.head / per);
     for (let bin = Math.max(this.next, end - bins + 1); bin < end; bin++) {
-      const step = Math.floor(((bin + 0.5) * per) / sampleRate / STEP_SECONDS), at = step % STEPS, from = bin % bins;
-      const fresh = this.holds[at] !== step;
-      this.holds[at] = step;
-      for (let channel = 0; channel < this.channels; channel++) {
-        const channelBins = flow.channels?.[channel];
-        const high = Math.min(1, channelBins?.max?.[from] || 0), low = Math.max(-1, channelBins?.min?.[from] || 0);
-        this.maximums[channel][at] = fresh ? high : Math.max(this.maximums[channel][at], high);
-        this.minimums[channel][at] = fresh ? low : Math.min(this.minimums[channel][at], low);
+      const from = bin % bins;
+      // Every step that the bin covers: a bin can be longer than a step (27.8 milliseconds in the browser's ring), and
+      // one step for each bin left empty slits round the eye (user, 2026-12-29: "why are there segements in this flux?").
+      const firstStep = Math.floor((bin * per) / sampleRate / STEP_SECONDS + 1e-6);
+      const lastStep = Math.max(firstStep, Math.ceil(((bin + 1) * per) / sampleRate / STEP_SECONDS - 1e-6) - 1);
+      for (let step = firstStep; step <= lastStep; step++) {
+        const at = step % STEPS;
+        const fresh = this.holds[at] !== step;
+        this.holds[at] = step;
+        for (let channel = 0; channel < this.channels; channel++) {
+          const channelBins = flow.channels?.[channel];
+          const high = Math.min(1, channelBins?.max?.[from] || 0), low = Math.max(-1, channelBins?.min?.[from] || 0);
+          this.maximums[channel][at] = fresh ? high : Math.max(this.maximums[channel][at], high);
+          this.minimums[channel][at] = fresh ? low : Math.min(this.minimums[channel][at], low);
+        }
       }
     }
     this.next = Math.max(this.next, end);
