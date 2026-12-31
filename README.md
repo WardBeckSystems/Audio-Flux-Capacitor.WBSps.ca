@@ -13,6 +13,118 @@ was the audio eyes.
 An Audio Flux Capacitor draws the sound of an MXL (Media eXchange Layer) flow on a circle. One turn is 15 seconds of
 UTC (Coordinated Universal Time). The hand is at the top at the top of each hour.
 
+## Manual
+
+<!-- made:manual -->
+The same manual is in the console: put the pointer on the module and press **?**.
+
+### CM-510 Audio Flux Capacitor
+
+#### What it is for
+
+The CM-510 shows the ring buffer of a sound flow as a clock face. Use it to see that sound is written, where the meter reads it, and which sources go into the mix.
+
+#### How it works
+
+The Audio Tap writes each flow into a ring in shared memory. The eye draws that ring against UTC (Coordinated Universal Time), with 0 seconds at the top. With one or two channels, each channel is a band around the centre, the first channel outside, and one turn is 15 s. A louder sound makes the band wider, and the trace fades behind the hand. With more channels, each pair has its own hand and its own lanes. The dots over the eye are the sources that sum into the mix.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **Eye** | Shows the sound of the flow around the clock. The orange arm is the write head, the present moment. The magenta arm is the point that the meter reads, a little behind it. A theme can change the colours. |
+| 2 | **Hub** | The centre of the eye. It shows the seconds, the name of the flow and its format. When there is no sound to draw, it gives the reason, such as NO TAP. |
+| 3 | **Source dots** | Over the eye, only with the Audio Tap and a mix that has sources. One dot for each source in the mix. The angle is the pan, the size is the level, and a dot farther out is later. A click on a dot shows the flow of that source. |
+
+#### How to see that a flow is written
+
+1. Start the Ward-Beck Audio Tap.
+2. Hold the key of INPUT 1 to open the list of inputs.
+3. Pick the source that you want to see.
+4. Look at the centre of the Eye and read the name of the flow.
+5. Look for a trace behind the orange arm.
+
+**Result:** The trace grows behind the orange arm and is wide where the sound is loud.
+
+#### How to find a source in the mix
+
+1. Select the main mix of the console as the input.
+2. Look at the Source dots over the Eye.
+3. Find a large dot: that source is loud.
+4. Click the dot.
+
+**Result:** The eye shows the flow of that one source.
+
+#### How to read a flow of 5.1 channels
+
+1. Hold the key of INPUT 1 to open the list of inputs.
+2. Pick a flow that has six channels.
+3. Follow the red hand for channels 1 and 2.
+4. Follow the green hand for channels 3 and 4.
+5. Follow the blue hand for channels 5 and 6.
+
+**Result:** In each pair, the odd channel is inside in the colour of the hand, and the even channel is outside in white.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The centre shows NO TAP. | The Audio Tap does not run on this computer. | Start the Ward-Beck Audio Tap. |
+| The hands turn, but there is no trace. | The flow is written, but it is silent. | Play sound in the source, or select a different input. |
+| There are no dots over the eye. | The Audio Tap does not run, or the mix has no source. | Start the Audio Tap and open a fader of a source. |
+
+#### Good to know
+
+- CM-511 Flux Readings shows the numbers of the same ring. It is on the second tab of the bucket.
+
+### CM-511 Flux Readings
+
+#### What it is for
+
+The CM-511 gives the numbers that belong to the eye of the CM-510. Use it to see how far the meter is behind the writer, and how large the ring of the flow is.
+
+#### How it works
+
+The readings come from the ring of the flow that the CM-510 draws. They change at most four times each second, and only while the eye runs. With no flow, the screens show a dash or NO RING DATA.
+
+#### On the face
+
+| No. | Control | What it does |
+|---|---|---|
+| 1 | **NTP TIME UTC** | Shows the time of day in UTC (Coordinated Universal Time), with milliseconds. |
+| 2 | **METER READ HEAD** | Shows the second at which the meter reads, and below it the lag behind the writer in ms. |
+| 3 | **WRITE HEAD** | Shows the place in the ring where the Tap writes now, and below it the length of the ring in seconds. |
+| 4 | **BUFFER & SHM** | Shows the size of the ring in frames and seconds. Below it are the megabytes, the channels and the type of ring in shared memory. |
+| 5 | **QUANTUM** | Shows how many frames the Tap writes at a time, with the time in ms and the sample rate in kHz. |
+| 6 | **SLIP RATE** | Shows 0.00 PPM and SMPTE 2059-1. This text is fixed: it is not a measurement. |
+
+#### How to read the lag of the meter
+
+1. Start the Ward-Beck Audio Tap.
+2. Hold the key of INPUT 1 to open the list of inputs.
+3. Pick the source that you want to see.
+4. Open the first tab and make sure that the eye turns.
+5. Go back to the CM-511.
+6. Read the line below METER READ HEAD.
+
+**Result:** The line gives the time in ms between the writer and the meter.
+
+#### How to read the format of a ring
+
+1. Select the flow as the input of the console.
+2. Read BUFFER & SHM for the length and the number of channels.
+3. Read QUANTUM for the block and the sample rate.
+
+**Result:** You know how much sound the ring keeps and in what steps it is written.
+
+#### If something is wrong
+
+| What you see or hear | Why | What to do |
+|---|---|---|
+| The screens show a dash and NO RING DATA. | There is no flow, or the Audio Tap does not run. | Start the Audio Tap and select one of its flows as the input. |
+| The numbers do not change. | The eye is not on the screen, so nothing reads the ring. | Open the tab of the CM-510, then look again. |
+<!-- /made:manual -->
+
 ## How to use
 
 <!-- made:use -->
