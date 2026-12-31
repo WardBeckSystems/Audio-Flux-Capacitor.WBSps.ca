@@ -6,24 +6,25 @@
    "unit": "tests",
    "status": "skipped",
    "why": "no test/module-test.json: this module is not tested",
-   "date": "2026-12-27T02:43:59Z",
-   "fingerprint": "d7591a085e3a2f5d5fb8e76c4512d2ea517840ff54c2340fbfc0df034d8a6e01",
-   "shellCommit": "41e9a89719c64a253f50f5d66430210eb3c17537",
-   "moduleCommit": "389a37b234d2fc637f28a7a22d23ced419744154",
+   "date": "2026-12-31T23:44:26Z",
+   "fingerprint": "aa2b54a145b08f4a50c09aae84e53e1688243320c64b9115e1583f318e7cec49",
+   "shellCommit": "882f8b48904169ebe51fdf0a8711e92c3fc41209",
+   "moduleCommit": "775e4e84f147d4a020fad377e53b5bed0304a365",
    "tools": {
     "node": "24.11",
     "chrome": "159",
     "vite": "8.3.8"
    },
-   "dependencies": "be4871259b3e"
+   "dependencies": "4348d39e07ed"
   }
  },
  "sets": {
-  "be4871259b3e": [
+  "4348d39e07ed": [
    "SUB MODULE - Audio-Flux-Capacitor.WBSps.ca/LICENSE",
    "SUB MODULE - Audio-Flux-Capacitor.WBSps.ca/NOTICE",
    "SUB MODULE - Audio-Flux-Capacitor.WBSps.ca/README.md",
    "SUB MODULE - Audio-Flux-Capacitor.WBSps.ca/TEST.md",
+   "SUB MODULE - Audio-Flux-Capacitor.WBSps.ca/manual.json",
    "SUB MODULE - Audio-Flux-Capacitor.WBSps.ca/midi/README.md",
    "SUB MODULE - Audio-Flux-Capacitor.WBSps.ca/midi/profile.json",
    "SUB MODULE - Audio-Flux-Capacitor.WBSps.ca/module-interface.json",
