@@ -130,19 +130,7 @@ The readings come from the ring of the flow that the CM-510 draws. They change a
 <!-- made:use -->
 Open the XTM at [#data](https://xtm.wbsps.ca/#data).
 
-**CM-510 Audio Flux Capacitor**
-
-1. HOLD input key 1 to open the list.
-2. PICK a source with sound.
-3. WATCH the hand turn once in 15 seconds.
-4. WATCH the trace: louder sound makes it wider.
-5. WATCH one dot for each source.
-
-**CM-511 Flux Readings**
-
-1. WATCH the readings of the eye.
-2. WATCH the level of each channel.
-3. WATCH the source of the eye.
+The steps of each job are in the [Manual](#manual).
 <!-- /made:use -->
 
 1. Hold input key 1 to open the list of sources.
